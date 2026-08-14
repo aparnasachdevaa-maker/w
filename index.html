@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#241614">
+<title>Shrushti & Akshay — Wedding Invitation</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="grain"></div>
+<div class="petals" id="petals"></div>
+
+<!-- OPENING -->
+<div class="opening" id="opening">
+  <div class="opening-glow"></div>
+  <div class="envelope-wrap" id="envelope" onclick="openInvitation()">
+    <div class="envelope-shadow"></div>
+    <div class="envelope">
+      <div class="envelope-back"></div>
+      <div class="letter-peek">
+        <span>SHRUSHTI</span><i>&</i><span>AKSHAY</span>
+      </div>
+      <div class="envelope-pocket"></div>
+      <div class="envelope-flap"></div>
+      <div class="seal" aria-label="AS monogram seal"><img src="as-monogram.png" alt="AS monogram"></div>
+    </div>
+    <p class="tap-note">Tap to open your invitation</p>
+  </div>
+</div>
+
+<!-- MUSIC -->
+<audio id="bgAudio" loop preload="auto" playsinline>
+  <source src="MP3.mp4" type="audio/mp4">
+</audio>
+<button class="music-toggle" id="musicToggle" onclick="toggleMusic()" aria-label="Toggle music">♫</button>
+
+<!-- MAIN -->
+<main id="site" class="site">
+
+  <nav class="nav">
+    <a href="#story">Our Story</a>
+    <a href="#events">Events</a>
+    <a href="#rsvp">RSVP</a>
+  </nav>
+
+  <section class="hero reveal">
+    <div class="hero-photo">
+      <img src="couple.jpeg" alt="Shrushti and Akshay">
+      <div class="photo-vignette"></div>
+    </div>
+    <div class="hero-copy">
+      <p class="eyebrow">A little invitation for a beautiful celebration</p>
+      <h1>Shrushti <em>&amp;</em> Akshay</h1>
+      <p class="script">are getting married</p>
+      <div class="hero-date">
+        <span>06</span><b>—</b><span>07</span><i>August 2026</i>
+      </div>
+      <p class="location">Nashik · Maharashtra</p>
+      <a class="scroll-cue" href="#story">Scroll to discover <span>↓</span></a>
+    </div>
+  </section>
+
+  <section id="story" class="story section reveal">
+    <div class="section-kicker">Two stories</div>
+    <h2>One beautiful forever.</h2>
+    <p class="lead">Some celebrations are not just days on a calendar. They become memories we carry for a lifetime.</p>
+
+    <div class="couple-grid">
+      <article class="person-card">
+        <div class="person-photo"><img src="shrushti.jpeg" alt="Shrushti"></div>
+        <p class="person-role">The Bride</p>
+        <h3>Shrushti</h3>
+      </article>
+      <div class="ampersand">&amp;</div>
+      <article class="person-card">
+        <div class="person-photo"><img src="akshay.jpeg" alt="Akshay"></div>
+        <p class="person-role">The Groom</p>
+        <h3>Akshay</h3>
+      </article>
+    </div>
+
+    <p class="story-line">“And somehow, two separate stories became one.”</p>
+  </section>
+
+  <section class="side-section reveal">
+    <h2>Whose side are you on?</h2>
+    <div class="side-buttons">
+      <button class="side-btn" onclick="chooseSide('Bride', this)">👑 <span>Team Bride</span></button>
+      <button class="side-btn" onclick="chooseSide('Groom', this)">✨ <span>Team Groom</span></button>
+    </div>
+    <p id="sideResult" class="side-result"></p>
+  </section>
+
+  <section class="surprise reveal">
+    <div class="surprise-inner">
+      <h2>Scratch to reveal</h2>
+      <div class="scratch-box">
+        <div class="scratch-message">
+          <strong>All Events Hosted At:</strong>
+          <span>Date:August 6th & 7th,2026</span>
+        </div>
+        <canvas id="scratch" width="600" height="260"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <section id="events" class="events section reveal">
+    <div class="section-kicker">The celebration</div>
+    <h2>Save the moments.</h2>
+    <p class="lead">Two days. Five beautiful occasions. One unforgettable celebration.</p>
+
+    <div class="event-list">
+      <article class="event-card">
+        <div class="event-number">01</div>
+        <div><span class="event-date">06 AUG · 02:00 PM</span><h3>Engagement</h3><p>A beautiful beginning to the celebrations.</p></div>
+      </article>
+      <article class="event-card">
+        <div class="event-number">02</div>
+        <div><span class="event-date">06 AUG · 03:00 PM</span><h3>Carnival &amp; Haldi</h3><p>Colour, laughter and all things joyful.</p></div>
+      </article>
+      <article class="event-card">
+        <div class="event-number">03</div>
+        <div><span class="event-date">06 AUG · 07:00 PM</span><h3>Sangeet</h3><p>Music, dancing and a night to remember.</p></div>
+      </article>
+      <article class="event-card">
+        <div class="event-number">04</div>
+        <div><span class="event-date">07 AUG · 08:00 AM</span><h3>Vaidik Ceremony</h3><p>Tradition, blessings and the sacred vows.</p></div>
+      </article>
+      <article class="event-card">
+        <div class="event-number">05</div>
+        <div><span class="event-date">07 AUG · 06:35 PM</span><h3>Reception</h3><p>Let's dress up, celebrate and make memories.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="photo-moment reveal">
+    <img src="couple.jpeg" alt="Shrushti and Akshay together">
+    <div class="photo-overlay">
+      <p>One day we'll look back</p>
+      <h2>and remember it all.</h2>
+    </div>
+  </section>
+
+  <section class="countdown section reveal">
+    <div class="section-kicker">The countdown</div>
+    <h2 id="countdownTitle">Until our celebration</h2>
+    <div class="timer" id="timer">
+      <div><strong id="days">00</strong><span>Days</span></div>
+      <div><strong id="hours">00</strong><span>Hours</span></div>
+      <div><strong id="mins">00</strong><span>Minutes</span></div>
+      <div><strong id="secs">00</strong><span>Seconds</span></div>
+    </div>
+    <p id="countdownNote" class="muted"></p>
+  </section>
+
+  <section class="venue section reveal">
+    <div class="venue-copy">
+      <div class="section-kicker">Where we celebrate</div>
+      <h2>Anand Resort</h2>
+      <p>A Luxury Private Pool Resort, Nashik</p>
+      <a class="gold-btn" href="https://maps.app.goo.gl/MZ45xeSRyP2dJJXz9?g_st=iw" target="_blank" rel="noopener">Open in Google Maps →</a>
+    </div>
+    <div class="venue-art">
+      <span>NASIK</span>
+      <b>ANAND</b>
+      <small>RESORT</small>
+    </div>
+  </section>
+
+  <section class="note section reveal">
+    <div class="section-kicker">A little note</div>
+    <h2>Come ready to celebrate.</h2>
+    <p>Bring your smiles, your dancing shoes and all the love you have. We’ll take care of the memories.</p>
+  </section>
+
+  <section id="rsvp" class="rsvp reveal">
+    <div class="rsvp-glow"></div>
+    <div class="section-kicker light">With love</div>
+    <h2>We'd love to celebrate with you.</h2>
+    <p>Your presence will make our celebration even more beautiful.</p>
+    <a class="rsvp-main" href="https://forms.gle/RL7Ptq1uXKPr3Xqb7" target="_blank" rel="noopener">RSVP NOW <span>♡</span></a>
+    <div class="contact-links">
+      <a href="tel:+919370041928">Call</a>
+      <span>·</span>
+      <a href="https://wa.me/919370041928?text=Hello%20Shrushti%20and%20Akshay%2C%20I%20would%20love%20to%20join%20your%20celebration." target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="final-names">Shrushti <em>&amp;</em> Akshay</div>
+    <small>Thank you for being a part of our story.</small>
+  </section>
+
+  <footer>Made with love ♡</footer>
+</main>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const opening = document.getElementById('opening');
+const envelope = document.getElementById('envelope');
+const site = document.getElementById('site');
+const audio = document.getElementById('bgAudio');
+const musicToggle = document.getElementById('musicToggle');
+let musicOn = false;
+
+function openInvitation() {
+  if (envelope.classList.contains('opened')) return;
+  envelope.classList.add('opened');
+  makePetalBurst();
+  setTimeout(() => {
+    opening.classList.add('closed');
+    site.classList.add('visible');
+    audio.volume = 0.32;
+    audio.play().then(() => { musicOn = true; musicToggle.classList.add('on'); }).catch(()=>{});
+    window.scrollTo(0,0);
+  }, 1250);
+}
+function toggleMusic() {
+  if (audio.paused) { audio.play().catch(()=>{}); musicOn=true; musicToggle.classList.add('on'); }
+  else { audio.pause(); musicOn=false; musicToggle.classList.remove('on'); }
+}
+function makePetalBurst() {
+  const p = document.getElementById('petals');
+  for(let i=0;i<22;i++){
+    const x=document.createElement('i');
+    x.className='burst-petal';
+    x.style.setProperty('--x',(Math.random()*2-1)*48+'vw');
+    x.style.setProperty('--y',(Math.random()*2-1)*48+'vh');
+    x.style.animationDelay=Math.random()*0.25+'s';
+    p.appendChild(x);
+    setTimeout(()=>x.remove(),1600);
+  }
+}
+function chooseSide(team, btn) {
+  document.querySelectorAll('.side-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const result=document.getElementById('sideResult');
+  result.textContent = team==='Bride' ? '👑 Bride Squad activated. We like your choice.' : '✨ Groom Gang activated. We like your choice.';
+  result.classList.add('show');
+  showToast('You joined Team '+team+' ♡');
+}
+function showToast(text){
+  const t=document.getElementById('toast');
+  t.textContent=text; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+/* Scratch reveal */
+const canvas=document.getElementById('scratch');
+const ctx=canvas.getContext('2d');
+let drawing=false, revealed=false;
+function paintScratch(){
+  const g=ctx.createLinearGradient(0,0,600,260);
+  g.addColorStop(0,'#b58a57'); g.addColorStop(.5,'#d7b47b'); g.addColorStop(1,'#9d7044');
+  ctx.fillStyle=g; ctx.fillRect(0,0,600,260);
+  ctx.fillStyle='rgba(255,255,255,.86)'; ctx.font='600 24px Georgia'; ctx.textAlign='center';
+  ctx.fillText('SCRATCH TO REVEAL  ✦',300,138);
+}
+paintScratch();
+function scratchAt(e){
+  if(!drawing || revealed) return;
+  const r=canvas.getBoundingClientRect();
+  const point=e.touches ? e.touches[0] : e;
+  const x=(point.clientX-r.left)*(canvas.width/r.width);
+  const y=(point.clientY-r.top)*(canvas.height/r.height);
+  ctx.globalCompositeOperation='destination-out';
+  ctx.beginPath(); ctx.arc(x,y,38,0,Math.PI*2); ctx.fill();
+  ctx.globalCompositeOperation='source-over';
+  checkScratch();
+}
+function checkScratch(){
+  const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+  let clear=0;
+  for(let i=3;i<data.length;i+=4) if(data[i]===0) clear++;
+  if(clear/(canvas.width*canvas.height)>.16){
+    revealed=true; ctx.clearRect(0,0,canvas.width,canvas.height);
+    showToast('✨ Surprise revealed ✨'); makePetalBurst();
+  }
+}
+canvas.addEventListener('pointerdown',()=>drawing=true);
+canvas.addEventListener('pointerup',()=>drawing=false);
+canvas.addEventListener('pointerleave',()=>drawing=false);
+canvas.addEventListener('pointermove',scratchAt);
+canvas.addEventListener('touchstart',e=>{drawing=true;},{passive:true});
+canvas.addEventListener('touchend',()=>drawing=false,{passive:true});
+canvas.addEventListener('touchmove',scratchAt,{passive:true});
+
+/* Reveal on scroll */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{ if(entry.isIntersecting) entry.target.classList.add('in'); });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* Countdown */
+const target=new Date('August 7, 2026 18:35:00').getTime();
+function updateCountdown(){
+  const diff=target-Date.now();
+  if(diff<=0){
+    document.getElementById('countdownTitle').textContent='The celebration has begin.';
+    document.getElementById('countdownNote').textContent='August 6–7, 2026 · Nashik';
+    ['days','hours','mins','secs'].forEach(id=>document.getElementById(id).textContent='00');
+    return;
+  }
+  const d=Math.floor(diff/86400000), h=Math.floor(diff/3600000)%24, m=Math.floor(diff/60000)%60, s=Math.floor(diff/1000)%60;
+  document.getElementById('days').textContent=String(d).padStart(2,'0');
+  document.getElementById('hours').textContent=String(h).padStart(2,'0');
+  document.getElementById('mins').textContent=String(m).padStart(2,'0');
+  document.getElementById('secs').textContent=String(s).padStart(2,'0');
+}
+updateCountdown(); setInterval(updateCountdown,1000);
+
+/* Ambient petals */
+setInterval(()=>{
+  const p=document.getElementById('petals'), x=document.createElement('i');
+  x.className='ambient-petal'; x.style.left=Math.random()*100+'vw';
+  x.style.animationDuration=(7+Math.random()*6)+'s';
+  x.style.opacity=.18+Math.random()*.35;
+  p.appendChild(x); setTimeout(()=>x.remove(),14000);
+},900);
+</script>
+</body>
+</html>
